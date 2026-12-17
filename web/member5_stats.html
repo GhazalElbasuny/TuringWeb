@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Station - Statistics</title><link rel="stylesheet" href="leader_style.css"><link rel="stylesheet" href="member5_stats.css"></head>
+<body><nav id="nav"></nav>
+<main><h1>Statistics</h1>
+<div class="box" id="loginBox"><h2>Login</h2><p>Demo: manager / 1234 or employee / 1234</p>
+<input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password">
+<button onclick="onLogin()">Log in</button><button class="red" onclick="onLogout()">Log out</button></div>
+<p id="msg" class="msg err"></p>
+<div id="content" style="display:none"><div class="cards" id="cards"></div>
+<div class="box" style="margin-top:14px"><h2>Sessions per charger</h2><div id="bars"></div></div>
+<div class="box"><h2>Sessions per day</h2><div id="days"></div></div></div>
+</main>
+<script src="leader_api.js"></script><script src="member5_stats.js"></script></body></html>

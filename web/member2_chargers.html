@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Station - Chargers</title><link rel="stylesheet" href="leader_style.css"><link rel="stylesheet" href="member2_chargers.css"></head>
+<body><nav id="nav"></nav>
+<main><h1>Chargers</h1>
+<div class="box"><h2>Station report</h2><div class="cards" id="report"></div></div>
+<div class="box"><h2>Add a charger</h2>
+<select id="newType"><option value="fast">fast</option><option value="slow">slow</option></select>
+<button onclick="onAdd()">Add charger</button><p id="msg" class="msg"></p></div>
+<div class="box"><h2>All chargers</h2>
+Type: <select id="fType" onchange="draw()"><option value="">all</option><option>fast</option><option>slow</option></select>
+Status: <select id="fStatus" onchange="draw()"><option value="">all</option><option>available</option><option>busy</option><option>out_of_service</option></select>
+<table><thead><tr><th>ID</th><th>Type</th><th>Price/kWh</th><th>Status</th><th>Change status</th><th></th></tr></thead>
+<tbody id="body"></tbody></table></div>
+</main>
+<script src="leader_api.js"></script><script src="member2_chargers.js"></script></body></html>
