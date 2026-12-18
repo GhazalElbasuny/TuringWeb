@@ -1,3 +1,2 @@
 /* Member 1 - sessions page styles */
-#charger, #car, #charge { min-width: 150px; }
-tbody tr:has(.active) { background: #eaf6f0; }
+#car, #charger, #charge { min-width: 170px; }

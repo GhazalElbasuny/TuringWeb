@@ -6,7 +6,7 @@ async function draw() {
   const list = (await api("GET", url)).data;
   body.innerHTML = list.map(c => `
     <tr><td>${c.id}</td><td>${c.type}</td><td>${c.price_per_kwh}</td>
-    <td class="${c.status}">${c.status}</td>
+    <td><span class="badge ${c.status}">${c.status}</span></td>
     <td><select onchange="setStatus(${c.id}, this.value)">
       ${["available","busy","out_of_service"].map(x => `<option ${x === c.status ? "selected" : ""}>${x}</option>`).join("")}
     </select></td>

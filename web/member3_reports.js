@@ -24,7 +24,7 @@ async function drawHistory() {
   const url = `/api/reports/sessions?car=${encodeURIComponent(q.value)}&day=${day.value}&charger=${ch.value}`;
   const list = (await api("GET", url)).data;
   body.innerHTML = list.map(s => `<tr><td>${s.session_id}</td><td>${s.car}</td><td>${s.charger_id}</td>
-    <td>${s.start}</td><td>${s.kwh}</td><td class="${s.status}">${s.status}</td></tr>`).join("")
+    <td>${s.start}</td><td>${s.kwh}</td><td><span class="badge ${s.status}">${s.status}</span></td></tr>`).join("")
     || `<tr><td colspan="6">No sessions found.</td></tr>`;
 }
 

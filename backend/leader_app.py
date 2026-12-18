@@ -25,7 +25,7 @@ def save_after_change(response):
         leader_store.save()
     return response
 
-leader_store.load()
+
 if __name__ == "__main__":
     leader_store.load()
     app.run(debug=True)

@@ -8,15 +8,15 @@ async function fillChargers() {
   select.innerHTML = list.length
     ? list.map(c => `<option value="${c.id}">Charger ${c.id} (${c.type})</option>`).join("")
     : `<option value="">No free charger</option>`;
-  select.value = old;
+  if (old && list.some(c => String(c.id) === old)) select.value = old;
 }
 
 async function drawTable() {
   const list = (await api("GET", "/api/sessions")).data;
   document.getElementById("body").innerHTML = list.map(s => `
     <tr><td>${s.session_id}</td><td>${s.car}</td><td>${s.charger_id}</td>
-    <td>${s.charge}%</td><td>${s.minutes}</td><td>${s.kwh}</td>
-    <td class="${s.status}">${s.status}</td>
+    <td><span class="meter"><i style="width:${s.charge}%"></i></span>${s.charge}%</td><td>${s.minutes}</td><td>${s.kwh}</td>
+    <td><span class="badge ${s.status}">${s.status}</span></td>
     <td>${s.status === "active" ? `<button onclick="onEnd(${s.session_id})">End</button>` : ""}</td></tr>`).join("")
     || `<tr><td colspan="8">No sessions yet. Start one above.</td></tr>`;
 }

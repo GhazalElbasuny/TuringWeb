@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Station - Reports</title><link rel="stylesheet" href="leader_style.css"><link rel="stylesheet" href="member3_reports.css"></head>
+<body><nav id="nav"></nav>
+<main><h1>Pricing and reports</h1>
+<p class="sub">Calculate a charging cost and search the session history.</p>
+<div class="box"><h2>Price calculator</h2><p>Fast: 7 per kWh. Slow: 4 per kWh.</p>
+<select id="type"><option>fast</option><option>slow</option></select>
+<input id="kwh" type="number" placeholder="kWh">
+<button onclick="onCalc()">Calculate</button><p id="cost" class="msg"></p></div>
+<div class="box"><h2>Active sessions</h2><div id="active"></div></div>
+<div class="box"><h2>Session history</h2>
+<input id="q" placeholder="Search by car plate" oninput="drawHistory()">
+<input id="day" type="date" oninput="drawHistory()"><select id="ch" onchange="drawHistory()"></select>
+<table><thead><tr><th>ID</th><th>Car</th><th>Charger</th><th>Start</th><th>kWh</th><th>Status</th></tr></thead>
+<tbody id="body"></tbody></table></div>
+</main>
+<script src="leader_api.js"></script><script src="member3_reports.js"></script></body></html>
